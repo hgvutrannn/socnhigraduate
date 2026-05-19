@@ -328,3 +328,54 @@ body, html {
     border: 4px solid #b30000;
     margin-bottom: 20px;
 }
+
+/* --- KHUNG CUỘN CHỨA 4 ẢNH VÀ FORM --- */
+.scrollable-invitation {
+    width: 100%;
+    max-width: 600px; /* Giới hạn chiều ngang để xem trên PC không bị khổng lồ, giống form đt */
+    height: 100vh;
+    overflow-y: auto; /* Cho phép cuộn dọc */
+    background-color: #feecec; /* Màu nền trùng với form */
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+/* Nút đóng ghim cố định trên màn hình, không bị trôi khi cuộn */
+.sticky-close {
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    background-color: rgba(255, 255, 255, 0.8);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Xếp ảnh khít 100% không kẽ hở */
+.invitation-images {
+    display: flex;
+    flex-direction: column;
+}
+.invitation-images img {
+    width: 100%;
+    height: auto;
+    display: block; /* Phép thuật xóa kẽ hở giữa các ảnh */
+}
+
+/* Khu vực Form ở dưới đáy */
+.form-section {
+    padding: 40px 30px;
+    font-family: 'Times New Roman', serif;
+    color: #5c3a3a;
+}
+.form-title {
+    font-size: 32px;
+    text-align: center;
+    color: #cc4444;
+    margin-bottom: 30px;
+}
+/* (Các CSS của .input-group, .hidden-radio, .submit-btn bạn vẫn giữ nguyên như cũ nhé) */

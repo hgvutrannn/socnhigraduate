@@ -178,3 +178,48 @@ if (wishForm) {
         }
     });
 }
+
+const rsvpForm = document.getElementById('rsvp-form');
+
+if (rsvpForm) {
+    rsvpForm.addEventListener('submit', async function(e) {
+        e.preventDefault(); // Ngăn Formspree chuyển hướng sang trang khác
+        
+        const submitBtn = this.querySelector('.submit-btn');
+        const originalText = submitBtn.innerText;
+        submitBtn.innerText = "Đang gửi...";
+        submitBtn.disabled = true;
+
+        // Tự động gom TẤT CẢ dữ liệu trong form nhờ thuộc tính "name"
+        const data = new FormData(this); 
+
+        try {
+            // Gửi dữ liệu thẳng lên Formspree
+            const response = await fetch(this.action, {
+                method: this.method,
+                body: data,
+                headers: {
+                    'Accept': 'application/json' // Yêu cầu Formspree trả kết quả ngầm định, không chuyển trang
+                }
+            });
+
+            if (response.ok) {
+                // Thành công!
+                alert('Yasss! Sóc Nhúy đã nhận được tín hiệu từ bạn!');
+                this.reset(); // Xóa trắng form
+                
+                // Đóng hộp thoại
+                document.getElementById('letter-modal').classList.remove('show');
+                document.getElementById('map-container').classList.remove('blur-bg');
+            } else {
+                alert('Có lỗi xảy ra từ máy chủ, vui lòng thử lại.');
+            }
+        } catch (error) {
+            alert('Lỗi kết nối rồi Sóc ơi!');
+        } finally {
+            // Phục hồi lại nút bấm
+            submitBtn.innerText = originalText;
+            submitBtn.disabled = false;
+        }
+    });
+}

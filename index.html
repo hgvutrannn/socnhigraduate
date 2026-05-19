@@ -22,17 +22,37 @@
             <g class="location-group" data-target="wish-list-modal">
                 <polygon class="location-polygon" points="830,1141,823,1007,866,908,972,824,1028,809,1141,562,1247,541,1297,583,1247,732,1205,788,1431,845,1488,887,1523,958,1615,1106,1572,1233,1502,1290,1403,1353,1304,1431,1311,1594,1417,1615,1551,1650,1622,1714,1509,1791,1205,1848,788,1820,640,1756,703,1502"></polygon>
                 
-                <text class="location-text" x="1300" y="750">Hang Lời Chúc</text>
+                <text class="location-text" x="1300" y="750">HANG LỜI CHÚC</text>
             </g>
 
             <g class="location-group" data-target="map-guide-modal">
                 <polygon class="location-polygon" points="3170,1784,3148,1636,3148,1495,3141,1424,3226,1226,3389,1163,3438,944,3565,852,3693,887,3749,1000,3735,1085,3742,1240,3827,1283,3876,1438,3897,1509,3883,1636,3926,1714,3933,1812,3954,1954,3799,2074,3615,2123,3339,2137,3205,2102,3127,2060,3085,1933,3085,1820"></polygon>
-                <text class="location-text" x="2400" y="1200">Western Sydney</text>
+                <text class="location-text" x="2400" y="1200">WESTERN SYDNEY</text>
             </g>
 
             <g class="location-group" data-target="my-modal">
                 <polygon class="location-polygon" points="4286,4052,4237,3981,4230,3932,4088,3854,4039,3776,4018,3727,4060,3656,4138,3635,4201,3663,4215,3593,4208,3522,4173,3487,4251,3430,4321,3388,4505,3423,4901,3402,5035,3367,5021,3296,5085,3275,5141,3317,5148,3395,5240,3487,5198,3628,5311,3677,5339,3762,5191,3917,5071,4009,5035,4066"></polygon>
-                <text class="location-text" x="4000" y="3200">Ai là tân cử nhân nhí vị???</text>
+                <text class="location-text" x="4000" y="3200">AI LÀ TÂN CỬ NHÂN NHÍ VỊ???</text>
+            </g>
+
+            <g class="location-group">                
+                <text class="location-text" x="1781" y="1550">BÍ MẬT NHÍ</text>
+            </g>
+
+            <g class="location-group">                
+                <text class="location-text" x="5300" y="1450">CHÒI ẢNH HÀN QUỐC</text>
+            </g>
+
+            <g class="location-group">                
+                <text class="location-text" x="6900" y="2042">AI BIẾT ĐÂU NHÍ</text>
+            </g>
+
+            <g class="location-group">                
+                <text class="location-text" x="2346" y="2950">HOẠ SĨ NHÍ</text>
+            </g>
+
+            <g class="location-group">                
+                <text class="location-text" x="6601" y="3246">CÔNG VIÊN BẢO HÂN</text>
             </g>
         </svg>
     </div>
@@ -100,48 +120,77 @@
     </div>
 
     <div id="letter-modal" class="modal-overlay">
-        <div class="form-content">
-            <button id="close-letter-btn" class="close-btn">&times;</button>
+        
+        <button id="close-letter-btn" class="close-btn sticky-close">&times;</button>
+
+        <div class="scrollable-invitation">
             
-            <h2 class="form-title">Response Form</h2>
-            
-            <form id="rsvp-form" action="https://formspree.io/f/mvzygdlj" method="POST">
+            <div class="invitation-images">
+                <img src="letter1.png" alt="Thiệp 1">
+                <img src="letter2.png" alt="Thiệp 2">
+                <img src="letter3.png" alt="Thiệp 3">
+                <img src="letter4.png" alt="Thiệp 4">
+            </div>
+
+            <div class="form-section">
+                <h2 class="form-title">Sóc Nhí Alo, Nghe Rõ Trả Lời!</h2>
                 
-                <div class="input-group">
-                    <label for="guest-name">Your name*</label>
-                    <input type="text" id="guest-name" name="guest_name" required>
-                </div>
+                <form id="rsvp-form" action="https://formspree.io/f/xlgvdvzz" method="POST">
+                    <div class="input-group">
+                        <label for="guest-name">1. Bạn là sóc j vậy !? (Enter your name lolllll)*</label>
+                        <input type="text" id="guest-name" name="Tên Sóc" required>
+                    </div>
 
-                <div class="input-group">
-                    <label for="guest-phone">Your Phone number*</label>
-                    <input type="text" id="guest-phone" name="guest_phone" required>
-                </div>
+                    <div class="input-group">
+                        <label for="guest-phone">2. SDT của bạn là ?*</label>
+                        <input type="text" id="guest-phone" name="Số điện thoại" required>
+                    </div>
 
-                <div class="input-group">
-                    <p class="radio-title">Will you come and celebrate with me?*</p>
-                    
-                    <input type="radio" name="willCome" id="come-yes" value="YASSS" class="hidden-radio" required>
-                    <label for="come-yes" class="radio-block">YASSSSSSSSSSSSSSSSSSSSSSSS</label>
+                    <div class="input-group">
+                        <label for="guest-relation">3. Mối quan hệ của bạn và Sóc Nhúy Bảo Hân (để coi bây trả lời sao nha)*</label>
+                        <input type="text" id="guest-relation" name="Mối quan hệ" required>
+                    </div>
 
-                    <input type="radio" name="willCome" id="come-no" value="Not sure" class="hidden-radio">
-                    <label for="come-no" class="radio-block">I'm not sure :(</label>
-                </div>
+                    <div class="input-group">
+                        <p class="radio-title">4. 23/5 này, bạn có thể đến chung vui cùng mình hem ?*</p>
+                        
+                        <input type="radio" name="willCome" id="come-yes" value="Tới lìnnnnnnn" class="hidden-radio" required>
+                        <label for="come-yes" class="radio-block">Tới lìnnnnnnn</label>
 
-                <div class="input-group">
-                    <p class="radio-title">When will you come? (Please be on time)*</p>
-                    
-                    <input type="radio" name="time" id="time-1" value="11:30 - 12:00" class="hidden-radio" required>
-                    <label for="time-1" class="radio-block">11:30 - 12:00</label>
+                        <input type="radio" name="willCome" id="come-no" value="Oh no, một ngày khác nha sóc nhí ơi" class="hidden-radio">
+                        <label for="come-no" class="radio-block">Oh no, một ngày khác nha sóc nhí ơi</label>
+                    </div>
 
-                    <input type="radio" name="time" id="time-2" value="12:30 - 1:00" class="hidden-radio">
-                    <label for="time-2" class="radio-block">12:30 - 1:00</label>
+                    <div class="input-group">
+                        <p class="radio-title">5. Khung giờ nào là thoải mái và tiện cho bạn nhất dạ ?*</p>
+                        
+                        <input type="radio" name="time" id="time-1" value="10:15 - 10:45" class="hidden-radio" required>
+                        <label for="time-1" class="radio-block">10:15 - 10:45</label>
 
-                    <input type="radio" name="time" id="time-3" value="1:00 - 2:00" class="hidden-radio">
-                    <label for="time-3" class="radio-block">1:00 - 2:00</label>
-                </div>
+                        <input type="radio" name="time" id="time-2" value="10:45 - 11:15" class="hidden-radio">
+                        <label for="time-2" class="radio-block">10:45 - 11:15</label>
 
-                <button type="submit" class="submit-btn">Submit</button>
-            </form>
+                        <input type="radio" name="time" id="time-3" value="11:15 - 11:45" class="hidden-radio">
+                        <label for="time-3" class="radio-block">11:15 - 11:45</label>
+
+                        <input type="radio" name="time" id="time-4" value="11:45 - 12:15" class="hidden-radio">
+                        <label for="time-4" class="radio-block">11:45 - 12:15</label>
+                    </div>
+
+                    <div class="input-group">
+                        <p class="radio-title">6. Bạn đã ghé thăm HANG LỜI CHÚC chưa !?*</p>
+                        
+                        <input type="radio" name="visitedCave" id="cave-yes" value="Rồi nha" class="hidden-radio" required>
+                        <label for="cave-yes" class="radio-block">Rồi nha, check liền</label>
+
+                        <input type="radio" name="visitedCave" id="cave-no" value="Chưa nha" class="hidden-radio">
+                        <label for="cave-no" class="radio-block">Chưa, để ra ghi liền nè!</label>
+                    </div>
+
+                    <button type="submit" class="submit-btn">GỬI CHO SÓC NHÚY 🚀</button>
+                </form>
+            </div>
+            
         </div>
     </div>
 
