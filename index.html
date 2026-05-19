@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bản đồ Tân Cử Nhân Nhí</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sigmar+One&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div id="map-container">
+        <img src="backgroundMap.png" alt="Bản đồ" class="map-image">
+
+        <svg class="map-svg-overlay" viewBox="0 0 8000 4881" preserveAspectRatio="xMidYMid slice">
+            
+            <g class="location-group" data-target="wish-list-modal">
+                <polygon class="location-polygon" points="830,1141,823,1007,866,908,972,824,1028,809,1141,562,1247,541,1297,583,1247,732,1205,788,1431,845,1488,887,1523,958,1615,1106,1572,1233,1502,1290,1403,1353,1304,1431,1311,1594,1417,1615,1551,1650,1622,1714,1509,1791,1205,1848,788,1820,640,1756,703,1502"></polygon>
+                
+                <text class="location-text" x="1300" y="750">Hang Lời Chúc</text>
+            </g>
+
+            <g class="location-group" data-target="map-guide-modal">
+                <polygon class="location-polygon" points="3170,1784,3148,1636,3148,1495,3141,1424,3226,1226,3389,1163,3438,944,3565,852,3693,887,3749,1000,3735,1085,3742,1240,3827,1283,3876,1438,3897,1509,3883,1636,3926,1714,3933,1812,3954,1954,3799,2074,3615,2123,3339,2137,3205,2102,3127,2060,3085,1933,3085,1820"></polygon>
+                <text class="location-text" x="2400" y="1200">Western Sydney</text>
+            </g>
+
+            <g class="location-group" data-target="my-modal">
+                <polygon class="location-polygon" points="4286,4052,4237,3981,4230,3932,4088,3854,4039,3776,4018,3727,4060,3656,4138,3635,4201,3663,4215,3593,4208,3522,4173,3487,4251,3430,4321,3388,4505,3423,4901,3402,5035,3367,5021,3296,5085,3275,5141,3317,5148,3395,5240,3487,5198,3628,5311,3677,5339,3762,5191,3917,5071,4009,5035,4066"></polygon>
+                <text class="location-text" x="4000" y="3200">Ai là tân cử nhân nhí vị???</text>
+            </g>
+        </svg>
+    </div>
+
+    <div id="wish-list-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h2 class="modal-title">Bức Tường Lời Chúc</h2>
+            
+            <div id="wishes-container" class="scrollable-box">
+                <p>Đang tải lời chúc...</p>
+            </div>
+            
+            <button id="open-wish-form-btn" class="action-btn">Viết Lời Chúc Mới ✍️</button>
+        </div>
+    </div>
+
+    <div id="wish-form-modal" class="modal-overlay">
+        <div class="form-content">
+            <button class="close-btn">&times;</button>
+            <h2 class="form-title">Gửi Lời Chúc</h2>
+            
+            <form id="wish-form">
+                <div class="input-group">
+                    <label>Tên của bạn*</label>
+                    <input type="text" id="wish-name" required>
+                </div>
+                <div class="input-group">
+                    <label>Lời chúc*</label>
+                    <textarea id="wish-message" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Gửi Lời Chúc 🚀</button>
+                <button type="button" id="back-to-wishes-btn" class="back-btn">⬅ Quay lại</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="map-guide-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="close-btn">&times;</button>
+            <h2 class="modal-title" style="color: #b30000; -webkit-text-stroke: 0px;">Location Guide</h2>
+                        
+            <a href="https://www.google.com/maps/place/Ministry+of+Education+and+Training+-+HCMC+Office/@10.7823169,106.6950609,18.97z/data=!4m6!3m5!1s0x31752f36c04600d7:0xdc35bd73db535406!8m2!3d10.7825563!4d106.6951568!16s%2Fg%2F1hc36r6zh!18m1!1e1?entry=ttu&g_ep=EgoyMDI2MDUxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="action-btn map-link-btn">
+                📍 Bãi giữ xe
+            </a>
+            <a href="https://www.google.com/maps/place/Ministry+of+Education+and+Training+-+HCMC+Office/@10.7823169,106.6950609,18.97z/data=!4m6!3m5!1s0x31752f36c04600d7:0xdc35bd73db535406!8m2!3d10.7825563!4d106.6951568!16s%2Fg%2F1hc36r6zh!18m1!1e1?entry=ttu&g_ep=EgoyMDI2MDUxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="action-btn map-link-btn">
+                📍 Cổng chính
+            </a>
+        </div>
+    </div>
+
+    <div id="my-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button id="close-btn" class="close-btn">&times;</button>
+            <h2 class="modal-title">AI LÀ TÂN CỬ NHÂN NHÍ?</h2>
+            
+            <div class="avatar-container">
+                <img src="socnhi.png" alt="Tân Cử Nhân Nhí" class="modal-avatar">
+                
+                <svg class="avatar-svg-overlay" viewBox="0 0 1536 1204" preserveAspectRatio="xMidYMid meet">
+                    <polygon id="secret-invitation" class="glowing-polygon" points="629,457,649,478,664,503,671,513,686,507,694,526,683,539,686,565,686,588,676,619,659,641,651,650,670,653,687,667,687,684,680,695,671,706,674,730,638,743,604,745,591,744,613,872,581,884,564,888,549,912,501,918,477,901,477,886,461,884,451,893,424,904,389,897,372,870,378,836,374,821,375,808,253,762,212,697,203,665,177,652,150,661,145,626,161,575,197,541,234,526,280,530,325,550,340,490,352,432,355,419,291,404,352,353,356,339,371,333,389,322,429,295,447,286,503,294,561,309,609,325,556,368,564,398,576,390,594,389,614,376,629,372,642,402"></polygon>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div id="letter-modal" class="modal-overlay">
+        <div class="form-content">
+            <button id="close-letter-btn" class="close-btn">&times;</button>
+            
+            <h2 class="form-title">Response Form</h2>
+            
+            <form id="rsvp-form" action="https://formspree.io/f/mvzygdlj" method="POST">
+                
+                <div class="input-group">
+                    <label for="guest-name">Your name*</label>
+                    <input type="text" id="guest-name" name="guest_name" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="guest-phone">Your Phone number*</label>
+                    <input type="text" id="guest-phone" name="guest_phone" required>
+                </div>
+
+                <div class="input-group">
+                    <p class="radio-title">Will you come and celebrate with me?*</p>
+                    
+                    <input type="radio" name="willCome" id="come-yes" value="YASSS" class="hidden-radio" required>
+                    <label for="come-yes" class="radio-block">YASSSSSSSSSSSSSSSSSSSSSSSS</label>
+
+                    <input type="radio" name="willCome" id="come-no" value="Not sure" class="hidden-radio">
+                    <label for="come-no" class="radio-block">I'm not sure :(</label>
+                </div>
+
+                <div class="input-group">
+                    <p class="radio-title">When will you come? (Please be on time)*</p>
+                    
+                    <input type="radio" name="time" id="time-1" value="11:30 - 12:00" class="hidden-radio" required>
+                    <label for="time-1" class="radio-block">11:30 - 12:00</label>
+
+                    <input type="radio" name="time" id="time-2" value="12:30 - 1:00" class="hidden-radio">
+                    <label for="time-2" class="radio-block">12:30 - 1:00</label>
+
+                    <input type="radio" name="time" id="time-3" value="1:00 - 2:00" class="hidden-radio">
+                    <label for="time-3" class="radio-block">1:00 - 2:00</label>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

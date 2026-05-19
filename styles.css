@@ -1,0 +1,330 @@
+/* CSS Reset (Xóa khoảng trắng mặc định) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* The border-box Property Value */
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* CSS Overflow Property */
+    font-family: 'Sigmar One', cursive;
+}
+
+/* --- PHẦN BẢN ĐỒ --- */
+#map-container {
+    position: relative; /* Relative Positioning */
+    width: 100vw; /* vh/vw Unit */
+    height: 100vh;
+    transition: filter 0.5s ease; /* Hiệu ứng mờ từ từ */
+}
+
+/* Class này sẽ được JS thêm vào khi bật Modal */
+.blur-bg {
+    filter: blur(8px); /* CSS Filter Property */
+    pointer-events: none; /* Không cho click xuyên qua khi mờ */
+}
+
+.map-image, .map-svg-overlay {
+    position: absolute; /* Absolute Positioning: Nổi lên và đè lên nhau */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.map-svg-overlay {
+    z-index: 10; /* Working With the z-index Property */
+}
+
+/* --- VÙNG TƯƠNG TÁC (SVG) --- */
+.location-polygon {
+    fill: transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Chữ trong SVG */
+.location-text {
+    fill: #ff66c4; /* Màu chữ */
+    stroke: #cafc05; /* Màu viền */
+    stroke-width: 15px;
+    paint-order: stroke;
+    stroke-linejoin: round;
+    font-size: 100px;
+    font-weight: bold;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+/* Pseudo-classes: Khi Hover vào nhóm <g> (chứa cả nhà và chữ) */
+.location-group:hover .location-polygon {
+    fill: rgba(255, 255, 255, 0.2); /* Làm sáng nhà */
+}
+
+.location-group:hover .location-text {
+    font-size: 120px; /* Chữ to lên */
+    font-weight: 900; /* Đậm nhất */
+    stroke-width: 18px;
+    filter: drop-shadow(0px 8px 6px rgba(0,0,0,0.4)); /* box-shadow cho SVG */
+    transform: translateY(-10px); /* CSS Transform Property */
+}
+
+/* --- PHẦN MODAL --- */
+.modal-overlay {
+    position: fixed; /* Fixed Positioning: Ghim chặt full màn hình */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    backdrop-filter: blur(15px);
+    z-index: 50;
+    
+    background-color: rgba(255, 255, 255, 0.1);
+
+    /* CSS Flexbox Basics: Căn giữa hoàn hảo */
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    
+    /* Mặc định ẩn bằng display: none. JS sẽ đổi cái này */
+    display: none; 
+}
+
+/* Class này do JS điều khiển để hiện Modal */
+.modal-overlay.show {
+    display: flex; 
+}
+
+.modal-content {
+    position: relative;
+    background-color: transparent;
+    padding: 60px;
+    text-align: center;
+    width: 100vw; /* Full màn hình theo yêu cầu của bạn */
+    height: 100vh;
+    display: flex;
+    flex-direction: column; /* Xếp dọc từ trên xuống */
+    justify-content: center;
+    align-items: center;
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 50px;
+    font-weight: bold;
+    color: #ccc;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover {
+    color: #555;
+}
+
+.modal-title {
+    font-size: 4rem; /* Relative Units */
+    color: #ff66c4;
+    -webkit-text-stroke: 1.5px #cafc05; /* Viền chữ */
+    margin-bottom: 40px;
+}
+
+.modal-avatar {
+    display: block;
+
+    max-width: 90vw;
+    max-height: 60vh;
+    width: auto;
+}
+
+/* --- LỚP PHỦ LÊN AVATAR --- */
+.avatar-container {
+    position: relative;
+    margin: 0 auto;
+
+    aspect-ratio: 1536/1204;
+}
+
+.avatar-svg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20;
+}
+
+/* --- HIỆU ỨNG VẦNG SÁNG CHỚP CHỚP (@keyframes) --- */
+.glowing-polygon {
+    fill: transparent;
+    stroke: #cafc05;
+    stroke-width: 30px;
+    cursor: pointer;
+    
+    /* Gọi animation tên là 'pulse', chạy trong 0.8s, lặp vô hạn (infinite), và tự đảo chiều (alternate) */
+    animation: pulse 0.8s infinite alternate; 
+}
+
+@keyframes pulse {
+    0% {
+        filter: drop-shadow(0 0 5px #ff66c4);
+        stroke-opacity: 0.5;
+    }
+    100% {
+        /* Phóng to vầng sáng lên 20px */
+        filter: drop-shadow(0 0 25px #cafc05);
+        stroke-width: 8px;
+    }
+}
+
+/* --- GIAO DIỆN RESPONSE FORM --- */
+.form-content {
+    background-color: #feecec; /* Màu nền hồng nhạt */
+    border: 2px solid #b30000; /* Viền đỏ sẫm */
+    border-radius: 10px;
+    padding: 30px 40px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    max-height: 90vh; /* Không cho form quá cao */
+    overflow-y: auto; /* Cho phép cuộn nếu màn hình điện thoại nhỏ */
+    font-family: "Times New Roman", serif; /* Font chữ cổ điển */
+    color: #5c3a3a;
+}
+
+.form-title {
+    font-size: 40px;
+    color: #cc4444; /* Màu đỏ */
+    text-align: center;
+    margin-bottom: 25px;
+    font-family: 'Sigmar One', cursive; /* Dùng lại font cũ hoặc font nào bạn thích */
+    -webkit-text-stroke: 1px #fff;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label, .radio-title {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+/* Kiểu dáng ô nhập Text */
+.input-group input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d9b3b3;
+    background-color: #f7e6e6;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+.input-group input[type="text"]:focus {
+    border-color: #cc4444; /* Đổi màu viền khi click vào */
+}
+
+/* Kiểu dáng Khối Radio Buttons */
+.hidden-radio {
+    display: none; /* Ẩn cái nút chấm tròn mặc định đi */
+}
+
+.radio-block {
+    background-color: #ebd1d1; /* Màu hồng khối chưa chọn */
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* KHI RADIO ĐƯỢC CHỌN (Checked): Khối label đi liền kề (+) sẽ đổi màu */
+.hidden-radio:checked + .radio-block {
+    background-color: #d1a3a3; /* Đậm hơn khi được chọn */
+    border-left: 5px solid #cc4444; /* Thêm điểm nhấn màu đỏ bên trái */
+    font-weight: bold;
+}
+
+/* Nút Submit */
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: white;
+    color: #cc4444;
+    border: none;
+    border-radius: 30px; /* Bo tròn dạng viên thuốc (Pill shape) */
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-top: 10px;
+    transition: transform 0.2s;
+}
+
+.submit-btn:hover {
+    transform: scale(1.02); /* Phóng to nhẹ khi hover */
+}
+
+/* Khung chứa lời chúc có thể cuộn được */
+.scrollable-box {
+    width: 100%;
+    max-height: 400px;
+    overflow-y: auto;
+    background-color: #f9f9f9;
+    border: 2px dashed #ff66c4;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+/* Nút bấm chung (Action Button) */
+.action-btn {
+    background-color: #cafc05;
+    color: #333;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+}
+.action-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Nút Quay lại ở Form */
+.back-btn {
+    background: none;
+    border: none;
+    color: #777;
+    font-size: 16px;
+    margin-top: 15px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* Ảnh Guide Map */
+.guide-image {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    border-radius: 10px;
+    border: 4px solid #b30000;
+    margin-bottom: 20px;
+}
